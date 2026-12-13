@@ -116,7 +116,7 @@ All Open-Healthcare related configurations are located in the `<WSO2_APIM_HOME>/
 | | `fhirUser_resource_url_context` | String | FHIR resource context for fhirUser claim | `/r4/Patient` |
 | | `fhirUser_resource_id_claim_uri` | String | Claim URI for FHIR resource ID | `http://wso2.org/claims/patientId` |
 | **healthcare.identity.scopemgt** | `roles` | Array[String] | Roles for FHIR scope mapping | `["patient-read", "patient-write", "user-read", "user-write"]` |
-| | `enable_fhir_scope_to_wso2_scope_mapping` | Boolean | Enable FHIR to WSO2 scope mapping | `true` |
+| | `enable_fhir_scope_to_wso2_scope_mapping` | Boolean | Enable FHIR to WSO2 scope mapping | `false` |
 | **healthcare.identity.scopemgt.shared_scopes** | `key` | String | Scope key (e.g., `patient/*.r`) | - |
 | | `name` | String | Scope display name | - |
 | | `roles` | String | Comma-separated roles | - |
@@ -132,12 +132,12 @@ All Open-Healthcare related configurations are located in the `<WSO2_APIM_HOME>/
 | | `privacy_policy` | String | Privacy policy URL | - |
 | | `cookie_policy` | String | Cookie policy URL | - |
 | | `logo` | String | Logo image path | `images/wso2-logo.svg` |
-| | `title` | String | Page title | `WSO2 Open Healthcare` |
-| | `footer` | String | Footer text | `WSO2 Open Healthcare` |
+| | `title` | String | Page title | `WSO2 Healthcare` |
+| | `footer` | String | Footer text | `WSO2 Healthcare` |
 | | `main_color` | String | Primary theme color | `#342382` |
 | **healthcare.deployment.webapps.authenticationendpoint** | `enable_selfsignup` | Boolean | Enable self-registration | `true` |
 | | `selfsignup_url` | String | Custom self-registration URL | - |
-| | `signin_disclaimer_portal_name` | String | Portal name for sign-in disclaimer | `WSO2 Open Healthcare` |
+| | `signin_disclaimer_portal_name` | String | Portal name for sign-in disclaimer | `WSO2 Healthcare` |
 | **healthcare.deployment.webapps.accountrecovery** | `signup_flow.username_info_enable` | Boolean | Show username info in signup flow | `false` |
 | | `signup_flow.success_message` | String | Success message after signup | `User registration completed successfully` |
 
