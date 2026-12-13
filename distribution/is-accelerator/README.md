@@ -12,9 +12,9 @@ wso2-hcis-accelerator-<version>/
 │   └── repository/components/    # OSGi bundles to deploy
 ├── conf/
 │   └── config.toml               # Accelerator configuration
-└── resources/
-    └── repository/conf/
-        └── deployment.toml       # Reference deployment.toml with healthcare configs
+├── updates/                      # U2 update tool files
+├── README.md
+└── version.txt
 ```
 
 ### OSGi Components
@@ -30,8 +30,8 @@ wso2-hcis-accelerator-<version>/
 
 ## Prerequisites
 
-- WSO2 Identity Server 7.2.0
-- Java 11 or later
+- WSO2 Identity Server 7.3.0, updated to update level 12 or higher (required for the Consent Management API v2)
+- Java 21 or later
 
 ## Installation
 
@@ -52,6 +52,7 @@ wso2-hcis-accelerator-<version>/
 
    The script will:
    - Copy OSGi bundles to `<IS_HOME>/repository/components/`
+   - Deploy the consent webapp to `<IS_HOME>/repository/deployment/server/webapps/open-healthcare/`
    - Append healthcare-specific configurations to `<IS_HOME>/repository/conf/deployment.toml`
    - Back up the original `deployment.toml` to `<IS_HOME>/hc-accelerator/backup/conf/`
    - Log the merge operation to `<IS_HOME>/hc-accelerator/merge_audit.log`
@@ -69,7 +70,14 @@ wso2-hcis-accelerator-<version>/
 
 ## Configuration Applied to deployment.toml
 
-When `enable_smart_on_fhir = true`, the merge script appends the following to `deployment.toml`:
+Regardless of the `enable_smart_on_fhir` setting, the merge script sets the server time offset in `deployment.toml`, adding the `[server]` table when the product does not already define one:
+
+```toml
+[server]
+offset = 10
+```
+
+When `enable_smart_on_fhir = true`, the merge script also appends the following to `deployment.toml`:
 
 ```toml
 [oauth]
@@ -77,7 +85,8 @@ authorize_all_scopes = true
 allowed_scopes = ["^(patient|user|system)/.*", "^OH_.*", "fhirUser", "launch", "launch/patient", "launch/encounter", "offline_access"]
 
 [oauth.endpoints.v2]
-oidc_consent_page = "http://localhost:9091/open-healthcare/consent"
+oidc_consent_page = "https://$ref{server.hostname}:${carbon.management.port}/open-healthcare/consent"
+oauth2_consent_page = "https://$ref{server.hostname}:${carbon.management.port}/open-healthcare/consent"
 
 [oauth.grant_type.authorization_code]
 grant_handler = "org.wso2.healthcare.is.tokenmgt.handlers.HealthcareAuthorizationCodeGrantHandler"
@@ -89,6 +98,12 @@ http_method = "GET"
 cross_tenant = true
 permissions = []
 scopes = []
+
+[[resource.access_control]]
+context = "(.*)/oauth2/introspect(.*)"
+http_method = "all"
+secure = true
+allowed_auth_handlers = "BasicClientAuthentication"
 
 [[event_listener]]
 id = "token_revocation"
@@ -105,6 +120,8 @@ password = "${admin.password}"
 [role_mgt]
 allow_system_prefix_for_role = true
 ```
+
+The same run also patches `repository/resources/conf/templates/repository/conf/identity/resource-access-control-v2.xml.j2` so that the consent webapp is reachable without authentication.
 
 ## SMART on FHIR Launch Context
 
