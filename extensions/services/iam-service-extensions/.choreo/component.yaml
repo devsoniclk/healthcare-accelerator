@@ -20,7 +20,7 @@ endpoints:
     displayName: Pre-Issue Token Actions
     service:
       basePath: /
-      port: 9092
+      port: 9093
     type: REST
     networkVisibilities:
       - Project
