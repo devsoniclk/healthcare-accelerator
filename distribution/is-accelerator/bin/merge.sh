@@ -142,7 +142,7 @@ echo -e "[INFO] Adding configurations to deployment.toml file"
 
 # ensure server offset is set to 10
 DEPLOYMENT_TOML="${WSO2_OH_IS_HOME}/repository/conf/deployment.toml"
-SERVER_HEADER='^\[[[:space:]]*server[[:space:]]*\]'
+SERVER_HEADER='^[[][[:space:]]*server[[:space:]]*[]]'
 SERVER_BLOCK=$(awk -v header="${SERVER_HEADER}" '$0 ~ header {found=1; next} found && /^\[/{exit} found{print}' "${DEPLOYMENT_TOML}")
 if echo "${SERVER_BLOCK}" | grep -qE '^\s*offset\s*='; then
   echo -e "[INFO] Server offset is already configured, skipping"
